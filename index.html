@@ -1,85 +1,81 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>آفتاب‌نیوز</title>
-  <style>
-    :root { --bg: #ffffff; --fg: #111827; --muted: #6b7280; --accent: #d97706; --card: #f9fafb; --border: #e5e7eb; }
-    [data-theme="dark"] { --bg: #0f172a; --fg: #e5e7eb; --muted: #94a3b8; --accent: #f59e0b; --card: #1e293b; --border: #334155; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Tahoma, system-ui, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.9; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 14px; }
-    .site-header { background: var(--bg); border-bottom: 1px solid var(--border); padding: 15px 0; text-align: center; font-size: 24px; font-weight: bold; }
-    .site-header span { color: var(--accent); }
-    .main-nav { display: flex; justify-content: center; gap: 20px; padding: 10px; background: var(--card); border-bottom: 1px solid var(--border); }
-    .main-nav a { color: var(--fg); text-decoration: none; font-weight: bold; }
-    .section h2 { border-right: 4px solid var(--accent); padding-right: 10px; margin-top: 30px; font-size: 18px; }
-    .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; text-decoration: none; color: inherit; }
-    .card img { width: 100%; height: 150px; object-fit: cover; }
-    .card-body { padding: 15px; }
-    .card .cat { color: var(--accent); font-size: 12px; font-weight: bold; }
-    .card h3 { margin: 5px 0; font-size: 16px; }
-    .card p { color: var(--muted); font-size: 13px; margin: 0; }
-  </style>
-</head>
-<body>
-
-  <header class="site-header">
-    آفتاب<span>نیوز</span>
-  </header>
-
-  <nav class="main-nav">
-    <a href="#politics">سیاسی</a>
-    <a href="#science">علمی</a>
-    <a href="#religion">مذهبی</a>
-  </nav>
-
-  <main class="container">
-    <section class="section" id="politics">
-      <h2>سیاسی</h2>
-      <div class="grid" id="grid-politics"></div>
-    </section>
-    <section class="section" id="science">
-      <h2>علمی</h2>
-      <div class="grid" id="grid-science"></div>
-    </section>
-    <section class="section" id="religion">
-      <h2>مذهبی</h2>
-      <div class="grid" id="grid-religion"></div>
-    </section>
-  </main>
-
-  <script>
-    const ARTICLES = [
-      { id: 1, category: "politics", title: "نشست منطقه‌ای برای همکاری اقتصادی برگزار شد", excerpt: "نمایندگان چند کشور در نشستی دو روزه گفتگو کردند.", image: "https://picsum.photos/seed/politics1/800/500" },
-      { id: 2, category: "science", title: "کشف سیاره‌ای شبیه زمین در فاصله ۴۰ سال نوری", excerpt: "تلسکوپ فضایی نشانه‌هایی از جو قابل سکونت ثبت کرده است.", image: "https://picsum.photos/seed/science1/800/500" },
-      { id: 3, category: "religion", title: "برگزاری همایش بین‌المللی مطالعات دینی", excerpt: "پژوهشگران از ۲۰ کشور در این همایش شرکت کردند.", image: "https://picsum.photos/seed/religion1/800/500" }
+},
+      { 
+        id: 3, category: "religion", image: "https://picsum.photos/seed/savior1/800/500",
+        fa: { title: "نقش ایران در زمینه‌سازی ظهور منجی (عج)", excerpt: "تحلیل کارشناسان از نقش ژئوپلیتیک جمهوری اسلامی ایران در رویدادهای آخرالزمان." },
+        en: { title: "Iran's Role in Paving the Way for the Savior's Reappearance", excerpt: "Experts analyze the geopolitical role of the Islamic Republic of Iran in end-times events." },
+        ar: { title: "دور إيران في تمهيد الطريق لظهور المنقذ (عج)", excerpt: "يحلل الخبراء الدور الجيوسياسي لجمهورية إيران الإسلامية في أحداث آخر الزمان." },
+        zh: { title: "伊朗在为救世主降临铺平道路中的作用", excerpt: "专家分析了伊朗伊斯兰共和国在末世事件中的地缘政治作用。" },
+        ru: { title: "Роль Ирана в подготовке пришествия Спасителя", excerpt: "Эксперты анализируют геополитическую роль Исламской Республики Иран в событиях конца времен." },
+        de: { title: "Irans Rolle bei der Vorbereitung der Wiederkunft des Erlösers", excerpt: "Experten analysieren die geopolitische Rolle der Islamischen Republik Iran bei Endzeit-Ereignissen." },
+        fr: { title: "Le rôle de l'Iran dans la préparation de la réapparition du Sauveur", excerpt: "Les experts analysent le rôle géopolitique de la République islamique d'Iran dans les événements de la fin des temps." },
+        hi: { title: "उद्धारकर्ता के पुनरागमन का मार्ग प्रशस्त करने में ईरान की भूमिका", excerpt: "विशेषज्ञों ने कयामत की घटनाओं में इस्लामी गणराज्य ईरान की भू-राजनीतिक भूमिका का विश्लेषण किया।" }
+      }
     ];
 
-    function renderCards() {
-      const politics = ARTICLES.filter(a => a.category === 'politics');
-      const science = ARTICLES.filter(a => a.category === 'science');
-      const religion = ARTICLES.filter(a => a.category === 'religion');
+    // --- توابع اصلی ---
+    function changeLanguage(lang) {
+      const isRtl = (lang === 'fa' || lang === 'ar');
+      document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      document.documentElement.lang = lang;
 
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.innerText = translations[lang][key];
+        }
+      });
+      document.getElementById('site-title-text').innerText = translations[lang].site_title;
+
+      renderCards(lang);
+      localStorage.setItem('site-lang', lang);
+      document.getElementById('lang-select').value = lang;
+    }
+
+    function renderCards(lang) {
       const makeHTML = (arr) => arr.map(a => 
         <a class="card" href="#">
-          <img src="${a.image}" alt="${a.title}" />
+          <img src="${a.image}" alt="${a[lang]?.title || a.en.title}" />
           <div class="card-body">
-            <span class="cat">${a.category}</span>
-            <h3>${a.title}</h3>
-            <p>${a.excerpt}</p>
+            <span class="cat">${translations[lang]['cat_' + a.category]}</span>
+            <h3>${a[lang]?.title || a.en.title}</h3>
+            <p>${a[lang]?.excerpt || a.en.excerpt}</p>
           </div>
         </a>
       ).join('');
 
-      document.getElementById('grid-politics').innerHTML = makeHTML(politics);
-      document.getElementById('grid-science').innerHTML = makeHTML(science);
-      document.getElementById('grid-religion').innerHTML = makeHTML(religion);
+      document.getElementById('grid-politics').innerHTML = makeHTML(ARTICLES.filter(a => a.category === 'politics'));
+      document.getElementById('grid-science').innerHTML = makeHTML(ARTICLES.filter(a => a.category === 'science'));
+      document.getElementById('grid-religion').innerHTML = makeHTML(ARTICLES.filter(a => a.category === 'religion'));
     }
 
-    renderCards();
+    function copyCrypto() {
+      const walletAddress = "TTENQJBPnJiBxZ3rawppg83HUduBQKKHhe"; 
+      navigator.clipboard.writeText(walletAddress).then(() => {
+        alert(translations[document.documentElement.lang].donate_btn + " ✅");
+      }).catch(err => {
+        alert("Error copying.");
+      });
+    }
+
+    function bindTheme() {
+      const btn = document.getElementById('theme-toggle');
+      btn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        btn.textContent = next === 'dark' ? '☀️' : '🌙';
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      bindTheme();
+      const savedLang = localStorage.getItem('site-lang') || 'fa';
+      changeLanguage(savedLang);
+      
+      document.getElementById('lang-select').addEventListener('change', (e) => {
+        changeLanguage(e.target.value);
+      });
+    });
   </script>
 </body>
 </html>
