@@ -1,35 +1,85 @@
-function bindSearch() {
-      const input = document.getElementById("search");
-      if (!input) return;
-      input.addEventListener("input", e => {
-        const q = e.target.value.trim();
-        document.querySelectorAll(".grid[data-category]").forEach(el => {
-          const cat = el.dataset.category;
-          const items = ARTICLES.filter(a => a.category === cat);
-          const filtered = q ? items.filter(a => (a.title + a.excerpt).includes(q)) : items;
-          el.innerHTML = filtered.length ? filtered.map(card).join("") : "<p style='color:var(--muted)'>موردی یافت نشد.</p>";
-        });
-      });
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>آفتاب‌نیوز</title>
+  <style>
+    :root { --bg: #ffffff; --fg: #111827; --muted: #6b7280; --accent: #d97706; --card: #f9fafb; --border: #e5e7eb; }
+    [data-theme="dark"] { --bg: #0f172a; --fg: #e5e7eb; --muted: #94a3b8; --accent: #f59e0b; --card: #1e293b; --border: #334155; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Tahoma, system-ui, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.9; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 14px; }
+    .site-header { background: var(--bg); border-bottom: 1px solid var(--border); padding: 15px 0; text-align: center; font-size: 24px; font-weight: bold; }
+    .site-header span { color: var(--accent); }
+    .main-nav { display: flex; justify-content: center; gap: 20px; padding: 10px; background: var(--card); border-bottom: 1px solid var(--border); }
+    .main-nav a { color: var(--fg); text-decoration: none; font-weight: bold; }
+    .section h2 { border-right: 4px solid var(--accent); padding-right: 10px; margin-top: 30px; font-size: 18px; }
+    .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; text-decoration: none; color: inherit; }
+    .card img { width: 100%; height: 150px; object-fit: cover; }
+    .card-body { padding: 15px; }
+    .card .cat { color: var(--accent); font-size: 12px; font-weight: bold; }
+    .card h3 { margin: 5px 0; font-size: 16px; }
+    .card p { color: var(--muted); font-size: 13px; margin: 0; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    آفتاب<span>نیوز</span>
+  </header>
+
+  <nav class="main-nav">
+    <a href="#politics">سیاسی</a>
+    <a href="#science">علمی</a>
+    <a href="#religion">مذهبی</a>
+  </nav>
+
+  <main class="container">
+    <section class="section" id="politics">
+      <h2>سیاسی</h2>
+      <div class="grid" id="grid-politics"></div>
+    </section>
+    <section class="section" id="science">
+      <h2>علمی</h2>
+      <div class="grid" id="grid-science"></div>
+    </section>
+    <section class="section" id="religion">
+      <h2>مذهبی</h2>
+      <div class="grid" id="grid-religion"></div>
+    </section>
+  </main>
+
+  <script>
+    const ARTICLES = [
+      { id: 1, category: "politics", title: "نشست منطقه‌ای برای همکاری اقتصادی برگزار شد", excerpt: "نمایندگان چند کشور در نشستی دو روزه گفتگو کردند.", image: "https://picsum.photos/seed/politics1/800/500" },
+      { id: 2, category: "science", title: "کشف سیاره‌ای شبیه زمین در فاصله ۴۰ سال نوری", excerpt: "تلسکوپ فضایی نشانه‌هایی از جو قابل سکونت ثبت کرده است.", image: "https://picsum.photos/seed/science1/800/500" },
+      { id: 3, category: "religion", title: "برگزاری همایش بین‌المللی مطالعات دینی", excerpt: "پژوهشگران از ۲۰ کشور در این همایش شرکت کردند.", image: "https://picsum.photos/seed/religion1/800/500" }
+    ];
+
+    function renderCards() {
+      const politics = ARTICLES.filter(a => a.category === 'politics');
+      const science = ARTICLES.filter(a => a.category === 'science');
+      const religion = ARTICLES.filter(a => a.category === 'religion');
+
+      const makeHTML = (arr) => arr.map(a => 
+        <a class="card" href="#">
+          <img src="${a.image}" alt="${a.title}" />
+          <div class="card-body">
+            <span class="cat">${a.category}</span>
+            <h3>${a.title}</h3>
+            <p>${a.excerpt}</p>
+          </div>
+        </a>
+      ).join('');
+
+      document.getElementById('grid-politics').innerHTML = makeHTML(politics);
+      document.getElementById('grid-science').innerHTML = makeHTML(science);
+      document.getElementById('grid-religion').innerHTML = makeHTML(religion);
     }
 
-    function bindTheme() {
-      const btn = document.getElementById("theme-toggle");
-      if (!btn) return;
-      const saved = localStorage.getItem("theme");
-      if (saved) document.documentElement.setAttribute("data-theme", saved);
-      btn.addEventListener("click", () => {
-        const cur = document.documentElement.getAttribute("data-theme");
-        const next = cur === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", next);
-        localStorage.setItem("theme", next);
-      });
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      bindTheme();
-      renderHome();
-      bindSearch();
-    });
+    renderCards();
   </script>
 </body>
 </html>
