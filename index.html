@@ -1,61 +1,35 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>آفتاب‌نیوز | سیاسی، علمی، مذهبی</title>
-  <meta name="description" content="آخرین اخبار سیاسی، علمی و مذهبی ایران و جهان" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
+function bindSearch() {
+      const input = document.getElementById("search");
+      if (!input) return;
+      input.addEventListener("input", e => {
+        const q = e.target.value.trim();
+        document.querySelectorAll(".grid[data-category]").forEach(el => {
+          const cat = el.dataset.category;
+          const items = ARTICLES.filter(a => a.category === cat);
+          const filtered = q ? items.filter(a => (a.title + a.excerpt).includes(q)) : items;
+          el.innerHTML = filtered.length ? filtered.map(card).join("") : "<p style='color:var(--muted)'>موردی یافت نشد.</p>";
+        });
+      });
+    }
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="logo">آفتاب<span>نیوز</span></a>
-      <div class="header-actions">
-        <input id="search" type="search" placeholder="جستجو..." aria-label="جستجو" />
-        <button id="theme-toggle" aria-label="تغییر تم">🌙</button>
-      </div>
-    </div>
-    <nav class="main-nav container">
-      <a href="#politics">سیاسی</a>
-      <a href="#science">علمی</a>
-      <a href="#religion">مذهبی</a>
-      <a href="#latest">آخرین اخبار</a>
-    </nav>
-  </header>
+    function bindTheme() {
+      const btn = document.getElementById("theme-toggle");
+      if (!btn) return;
+      const saved = localStorage.getItem("theme");
+      if (saved) document.documentElement.setAttribute("data-theme", saved);
+      btn.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        const next = cur === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+      });
+    }
 
-  <main class="container">
-    <section class="hero" id="latest">
-      <div class="hero-main" id="hero-main"></div>
-      <div class="hero-side" id="hero-side"></div>
-    </section>
-
-    <section class="section" id="politics">
-      <h2>سیاسی</h2>
-      <div class="grid" data-category="politics"></div>
-    </section>
-
-    <section class="section" id="science">
-      <h2>علمی</h2>
-      <div class="grid" data-category="science"></div>
-    </section>
-
-    <section class="section" id="religion">
-      <h2>مذهبی</h2>
-      <div class="grid" data-category="religion"></div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>© ۱۴۰۴ آفتاب‌نیوز — تمامی حقوق محفوظ است.</p>
-    </div>
-  </footer>
-
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+    document.addEventListener("DOMContentLoaded", () => {
+      bindTheme();
+      renderHome();
+      bindSearch();
+    });
+  </script>
 </body>
 </html>
