@@ -6,7 +6,6 @@
   <title>خبرگزاری آخرین نبرد | The Final Battle News Agency</title>
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
   <style>
-    /* متغیرهای تم تیره و شیشه‌ای */
     :root { 
       --bg-glass: rgba(15, 23, 42, 0.75); 
       --fg: #f3f5f8; 
@@ -38,7 +37,6 @@
       opacity: 0; transition: opacity 1.5s ease-in-out;
     }
     .bg-layer.active { opacity: 1; }
-    /* لایه تاریک برای خوانایی متن */
     #bg-overlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       z-index: -1; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(2px);
@@ -99,6 +97,15 @@
     .card h3 { margin: 0 0 8px; font-size: 16px; line-height: 1.6; }
     .card p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
 
+    /* ================== بخش کتب آسمانی و ادیان ================== */
+    .scriptures-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .scripture-card { background: var(--card-glass); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 15px; transition: transform .2s; }
+    .scripture-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+    .scripture-card img { height: 150px; border-radius: 8px; object-fit: cover; width: 100%; }
+    .scripture-card .religion-tag { font-size: 13px; font-weight: bold; }
+    .scripture-card h3 { color: var(--accent); margin: 5px 0; font-size: 18px; }
+    .scripture-card p { font-size: 13px; line-height: 1.9; color: var(--fg); margin: 0; }
+
     /* ================== بخش ارتباط و حمایت ================== */
     .contact-section { margin: 40px 0; background: var(--card-glass); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
     html[dir="rtl"] .contact-section h2 { border-right: 4px solid var(--accent); border-left: none; padding-right: 10px; padding-left: 0; }
@@ -114,7 +121,6 @@
 </head>
 <body>
 
-  <!-- پس‌زمینه اسلایدی -->
   <div id="bg-slideshow">
     <div class="bg-layer" id="bg1"></div>
     <div class="bg-layer" id="bg2"></div>
@@ -140,7 +146,7 @@
     <nav class="main-nav container">
       <a href="#politics" data-i18n="nav_politics">استراتژی و جنگ</a>
       <a href="#science" data-i18n="nav_science">آخرالزمان و دجال</a>
-      <a href="#religion" data-i18n="nav_religion">ظهور منجی</a>
+      <a href="#scriptures" data-i18n="nav_religion">کتب آسمانی</a>
       <a href="#contact" data-i18n="nav_contact">ارتباط با ما</a>
       <a href="#donate" data-i18n="nav_donate">حمایت مالی</a>
     </nav>
@@ -148,17 +154,14 @@
 
   <main class="container">
     
-    <!-- بخش ساعت و تقویم (شیشه‌ای) -->
     <div class="calendar-section">
       <div class="cal-card">
         <div class="clock" id="clock">--:--<small>:--</small></div>
-        
         <div class="dates-box">
           <div class="date-row"><span data-i18n="cal_jalali">شمسی:</span> <span id="date-jalali" style="direction:rtl;"></span></div>
           <div class="date-row"><span data-i18n="cal_gregorian">میلادی:</span> <span id="date-gregorian" style="direction:ltr;"></span></div>
           <div class="date-row"><span data-i18n="cal_hijri">قمری:</span> <span id="date-hijri" style="direction:rtl;"></span></div>
         </div>
-
         <div class="cal-header">
           <button id="prev" title="ماه قبل">›</button>
           <h2 id="monthTitle"></h2>
@@ -168,7 +171,6 @@
       </div>
     </div>
 
-    <!-- بخش خبرها -->
     <section class="section" id="politics">
       <h2 data-i18n="header_politics">استراتژی و جنگ</h2>
       <div class="grid" id="grid-politics"></div>
@@ -179,12 +181,66 @@
       <div class="grid" id="grid-science"></div>
     </section>
 
-    <section class="section" id="religion">
-      <h2 data-i18n="header_religion">ظهور منجی</h2>
-      <div class="grid" id="grid-religion"></div>
-    </section>
+    <!-- ================= بخش ویژه: کتب آسمانی و ادیان ================= -->
+    <section class="section" id="scriptures" style="margin-top: 40px; border-top: 2px dashed var(--border); padding-top: 30px;">
+      <h2 style="text-align: center; border: none; color: var(--accent); font-size: 24px; margin-bottom: 30px; text-shadow: 0 2px 4px rgba(0,0,0,0.8);">آخرالزمان در آیینه ادیان و کتب باستانی</h2>
 
-    <!-- بخش ارتباط با ما -->
+      <div class="scriptures-grid">
+        
+        <!-- کارت ۱: اسلام -->
+        <div class="scripture-card">
+          <img src="https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?q=80&w=800&auto=format&fit=crop" alt="نهج البلاغه">
+          <div>
+            <span class="religion-tag" style="color: #10b981;">اسلام (نهج‌البلاغه)</span>
+            <h3>خطبه‌ها و حکمت‌های آخرالزمانی</h3>
+            <p>امام علی (ع) در خطبه ۱۵۰ به غیبت طولانی منجی اشاره می‌کنند و در حکمت ۳۶۹ هشدار می‌دهند: «روزگاری بر مردم خواهد آمد که از قرآن جز نشانى و از اسلام جز نامى باقى نخواهد ماند.» این پیش‌گویی‌ها بر مسخ ارزش‌ها و دین‌داری سطحی در دوران پیش از ظهور تأکید دارند.</p>
+          </div>
+        </div>
+
+        <!-- کارت ۲: یهودیت -->
+        <div class="scripture-card">
+          <img src="https://images.unsplash.com/photo-1555958252-83e5b3129364?q=80&w=800&auto=format&fit=crop" alt="کتاب حزقیال">
+          <div>
+            <span class="religion-tag" style="color: #3b82f6;">یهودیت (حزقیال نبی)</span>
+            <h3>جنگ جوج و ماجوج</h3>
+            <p>کتاب حزقیال (ابواب ۳۸ و ۳۹) از حمله نهایی «جوج» از سرزمین «ماجوج» و متحدانش به اسرائیل در «روزهای آخر» خبر می‌دهد. تفاسیر معاصر این نبرد را با تنش‌های ژئوپلیتیک خاورمیانه تطبیق می‌دهند و پایان آن را با مداخله الهی و استقرار صلح جهانی می‌دانند.</p>
+          </div>
+        </div>
+
+        <!-- کارت ۳: هندوئیسم -->
+        <div class="scripture-card">
+          <img src="https://images.unsplash.com/photo-1545389336-cf090694435e?q=80&w=800&auto=format&fit=crop" alt="کالکی آواتار">
+          <div>
+            <span class="religion-tag" style="color: #f59e0b;">هندوئیسم (کالکی آواتار)</span>
+            <h3>دهمین تجلی ویشنو</h3>
+            <p>در متون پورانه‌ها و مهابارته، پیش‌گویی شده که در پایان «کالی یوگا» (عصر تاریکی)، ویشنو در دهمین تجلی خود به نام «کالکی» سوار بر اسبی سفید و با شمشیری آخته ظهور می‌کند تا بدی‌ها را نابود کند و «درمه» (نظم کیهانی) را دوباره برقرار سازد.</p>
+          </div>
+        </div>
+
+        <!-- کارت ۴: مسیحیت -->
+        <div class="scripture-card">
+          <img src="https://images.unsplash.com/photo-1519817650390-64a93db51149?q=80&w=800&auto=format&fit=crop" alt="انجیل و مکاشفه">
+          <div>
+            <span class="religion-tag" style="color: #ef4444;">مسیحیت (انجیل و مکاشفه)</span>
+            <h3>نشانه‌های بازگشت و هارمجدون</h3>
+            <p>انجیل متی (باب ۲۴) از جنگ‌ها، قحطی‌ها و ظهور «مکروه ویرانی» به عنوان نشانه‌های آخرالزمان خبر می‌دهد. کتاب مکاشفه یوحنا نیز «نبرد هارمجدون» را به عنوان رویارویی نهایی میان نیروهای خیر و شر قبل از استقرار ملکوت الهی توصیف می‌کند.</p>
+          </div>
+        </div>
+
+        <!-- کارت ۵: چین باستان -->
+        <div class="scripture-card">
+          <img src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=800&auto=format&fit=crop" alt="متون باستانی چین">
+          <div>
+            <span class="religion-tag" style="color: #8b5cf6;">چین باستان (تائوئیسم)</span>
+            <h3>ظهور «لی هونگ» منجی</h3>
+            <p>در کتاب «تعویذهای مقدس» (از متون کلاسیک تائوئیستی)، پیش‌گویی شده که در دوران «آشوب بزرگ» پایان جهان، «خداوند راستین» (ژن‌جون) به نام «لی هونگ» ظهور می‌کند تا با یارانش نظم را بازگرداند، خوبان را نجات دهد و عصر صلح و آرامش را بنیان گذارد.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- ================= پایان بخش کتب آسمانی ================= -->
+
     <section class="contact-section" id="contact">
       <h2 data-i18n="contact_title">ارتباط با ما</h2>
       <div class="contact-grid">
@@ -203,7 +259,6 @@
       </div>
     </section>
 
-    <!-- بخش حمایت مالی با رمزارز -->
     <section class="contact-section" id="donate" style="border-color: var(--accent); background: rgba(245, 158, 11, 0.15);">
       <h2 data-i18n="donate_title">حمایت مالی با رمزارز</h2>
       <p data-i18n="donate_desc" style="color: var(--fg); font-size: 14px;">شما می‌توانید از خارج از کشور با تتر (USDT) روی شبکه TRON از ما حمایت کنید.</p>
@@ -246,7 +301,6 @@
     const bg2 = document.getElementById("bg2");
     let bgIndex = 0, activeBg = bg1, inactiveBg = bg2;
 
-    // تنظیم تصویر اول
     bg1.style.backgroundImage = `url('${bgImages[0]}')`;
     bg1.classList.add("active");
 
@@ -256,7 +310,6 @@
       inactiveBg.classList.add("active");
       activeBg.classList.remove("active");
       
-      // جابجایی لایه‌ها
       let temp = activeBg;
       activeBg = inactiveBg;
       inactiveBg = temp;
@@ -339,14 +392,14 @@
     // ۳) سیستم ترجمه و محتوا
     // ==========================================
     const translations = {
-      fa: { site_title: "خبرگزاری آخرین نبرد", nav_politics: "استراتژی و جنگ", nav_science: "آخرالزمان و دجال", nav_religion: "ظهور منجی", nav_contact: "ارتباط با ما", nav_donate: "حمایت مالی", header_politics: "استراتژی و جنگ", header_science: "آخرالزمان و دجال", header_religion: "ظهور منجی", cat_politics: "استراتژی", cat_science: "دجال", cat_religion: "ظهور", contact_title: "ارتباط با ما", contact_email: "ایمیل: aliamirkhani704@gmail.com", contact_phone: "تماس: ۰۹۱۵۷۶۲۲۰۹۶", contact_tg: "تلگرام: @Ali110AmirkhAnI", contact_youtube: "یوتیوب: @aliamirkhani6262", donate_title: "حمایت مالی با رمزارز", donate_desc: "شما می‌توانید از خارج از کشور با تتر (USDT) روی شبکه TRON از ما حمایت کنید.", donate_address_label: "آدرس کیف پول (شبکه TRON):", donate_btn: "کپی آدرس کیف پول", donate_note: "لطفاً قبل از واریز، حتماً شبکه (TRON/TRC20) را بررسی کنید.", footer_copy: "© ۱۴۰۴ خبرگزاری آخرین نبرد — تمامی حقوق محفوظ است.", cal_jalali: "شمسی:", cal_gregorian: "میلادی:", cal_hijri: "قمری:" },
-      en: { site_title: "The Final Battle News Agency", nav_politics: "Strategy & War", nav_science: "End Times & Dajjal", nav_religion: "The Savior", nav_contact: "Contact Us", nav_donate: "Donate", header_politics: "Strategy & War", header_science: "End Times & Dajjal", header_religion: "The Savior's Reappearance", cat_politics: "Strategy", cat_science: "Dajjal", cat_religion: "Savior", contact_title: "Contact Us", contact_email: "Email: aliamirkhani704@gmail.com", contact_phone: "Phone: +989157622096", contact_tg: "Telegram: @Ali110AmirkhAnI", contact_youtube: "YouTube: @aliamirkhani6262", donate_title: "Crypto Donation", donate_desc: "You can support us internationally via USDT on the TRON network.", donate_address_label: "Wallet Address (TRON):", donate_btn: "Copy Wallet Address", donate_note: "Please verify the network (TRON/TRC20) before sending.", footer_copy: "© 2025 The Final Battle News Agency — All rights reserved.", cal_jalali: "Jalali:", cal_gregorian: "Gregorian:", cal_hijri: "Hijri:" },
-      ar: { site_title: "وكالة أنباء المعركة الأخيرة", nav_politics: "الاستراتيجية والحرب", nav_science: "آخر الزمان والدجال", nav_religion: "ظهور المنقذ", nav_contact: "اتصل بنا", nav_donate: "تبرع", header_politics: "الاستراتيجية والحرب", header_science: "آخر الزمان والدجال", header_religion: "ظهور المنقذ", cat_politics: "استراتيجية", cat_science: "الدجال", cat_religion: "الظهور", contact_title: "اتصل بنا", contact_email: "البريد: aliamirkhani704@gmail.com", contact_phone: "الهاتف: +989157622096", contact_tg: "تلغرام: @Ali110AmirkhAnI", contact_youtube: "يوتيوب: @aliamirkhani6262", donate_title: "التبرع بالعملات المشفرة", donate_desc: "يمكنك دعمنا دولياً عبر USDT على شبكة TRON.", donate_address_label: "عنوان المحفظة (TRON):", donate_btn: "نسخ عنوان المحفظة", donate_note: "يرجى التحقق من الشبكة (TRON/TRC20) قبل الإرسال.", footer_copy: "© 2025 وكالة أنباء المعركة الأخيرة — جميع الحقوق محفوظة.", cal_jalali: "شمسی:", cal_gregorian: "ميلادي:", cal_hijri: "هجري:" },
-      zh: { site_title: "最终决战新闻社", nav_politics: "战略与战争", nav_science: "末世与达加尔", nav_religion: "救世主降临", nav_contact: "联系我们", nav_donate: "捐款", header_politics: "战略与战争", header_science: "末世与达加尔", header_religion: "救世主降临", cat_politics: "战略", cat_science: "达加尔", cat_religion: "救世主", contact_title: "联系我们", contact_email: "邮箱: aliamirkhani704@gmail.com", contact_phone: "电话: +989157622096", contact_tg: "Telegram: @Ali110AmirkhAnI", contact_youtube: "YouTube: @aliamirkhani6262", donate_title: "加密货币捐款", donate_desc: "您可以通过 TRON 网络上的 USDT 在国际上支持我们。", donate_address_label: "钱包地址 (TRON):", donate_btn: "复制钱包地址", donate_note: "发送前请核实网络 (TRON/TRC20)。", footer_copy: "© 2025 最终决战新闻社 — 版权所有.", cal_jalali: "波斯历:", cal_gregorian: "公历:", cal_hijri: "伊斯兰历:" },
-      ru: { site_title: "Новости Последней Битвы", nav_politics: "Стратегия и война", nav_science: "Конец времен и Даджаль", nav_religion: "Пришествие Спасителя", nav_contact: "Связаться с нами", nav_donate: "Пожертвовать", header_politics: "Стратегия и война", header_science: "Конец времен и Даджаль", header_religion: "Пришествие Спасителя", cat_politics: "Стратегия", cat_science: "Даджаль", cat_religion: "Спаситель", contact_title: "Связаться с нами", contact_email: "Email: aliamirkhani704@gmail.com", contact_phone: "Телефон: +989157622096", contact_tg: "Telegram: @Ali110AmirkhAnI", contact_youtube: "YouTube: @aliamirkhani6262", donate_title: "Пожертвование в криптовалюте", donate_desc: "Вы можете поддержать нас на международном уровне через USDT в сети TRON.", donate_address_label: "Адрес кошелька (TRON):", donate_btn: "Копировать адрес", donate_note: "Пожалуйста, проверьте сеть (TRON/TRC20) перед отправкой.", footer_copy: "© 2025 Новости Последней Битвы — Все права защищены.", cal_jalali: "Персидский:", cal_gregorian: "Григорианский:", cal_hijri: "Хиджра:" },
-      de: { site_title: "Nachrichten der Letzten Schlacht", nav_politics: "Strategie & Krieg", nav_science: "Endzeit & Dajjal", nav_religion: "Der Erlöser", nav_contact: "Kontakt", nav_donate: "Spenden", header_politics: "Strategie & Krieg", header_science: "Endzeit & Dajjal", header_religion: "Die Wiederkunft des Erlösers", cat_politics: "Strategie", cat_science: "Dajjal", cat_religion: "Erlöser", contact_title: "Kontakt", contact_email: "Email: aliamirkhani704@gmail.com", contact_phone: "Telefon: +989157622096", contact_tg: "Telegram: @Ali110AmirkhAnI", contact_youtube: "YouTube: @aliamirkhani6262", donate_title: "Krypto-Spende", donate_desc: "Sie können uns international über USDT im TRON-Netzwerk unterstützen.", donate_address_label: "Wallet-Adresse (TRON):", donate_btn: "Adresse kopieren", donate_note: "Bitte überprüfen Sie das Netzwerk (TRON/TRC20) vor dem Senden.", footer_copy: "© 2025 Nachrichten der Letzten Schlacht — Alle Rechte vorbehalten.", cal_jalali: "Jalali:", cal_gregorian: "Gregorianisch:", cal_hijri: "Hijri:" },
-      fr: { site_title: "Agence de presse de la Dernière Bataille", nav_politics: "Stratégie et Guerre", nav_science: "Fin des Temps et Dajjal", nav_religion: "Le Sauveur", nav_contact: "Contactez-nous", nav_donate: "Faire un don", header_politics: "Stratégie et Guerre", header_science: "Fin des Temps et Dajjal", header_religion: "La Réapparition du Sauveur", cat_politics: "Stratégie", cat_science: "Dajjal", cat_religion: "Sauveur", contact_title: "Contactez-nous", contact_email: "Email: aliamirkhani704@gmail.com", contact_phone: "Téléphone: +989157622096", contact_tg: "Telegram: @Ali110AmirkhAnI", contact_youtube: "YouTube: @aliamirkhani6262", donate_title: "Don de Crypto", donate_desc: "Vous pouvez nous soutenir à l'international via USDT sur le réseau TRON.", donate_address_label: "Adresse du portefeuille (TRON):", donate_btn: "Copier l'adresse", donate_note: "Veuillez vérifier le réseau (TRON/TRC20) avant l'envoi.", footer_copy: "© 2025 Agence de presse de la Dernière Bataille — Tous droits réservés.", cal_jalali: "Jalali:", cal_gregorian: "Grégorien:", cal_hijri: "Hégire:" },
-      hi: { site_title: "अंतिम युद्ध समाचार", nav_politics: "रणनीति और युद्ध", nav_science: "कयामत और दज्जाल", nav_religion: "उद्धारकर्ता", nav_contact: "संपर्क करें", nav_donate: "दान करें", header_politics: "रणनीति और युद्ध", header_science: "कयामत और दज्जाल", header_religion: "उद्धारकर्ता का आगमन", cat_politics: "रणनीति", cat_science: "दज्जाल", cat_religion: "उद्धारकर्ता", contact_title: "संपर्क करें", contact_email: "ईमेल: aliamirkhani704@gmail.com", contact_phone: "फ़ोन: +989157622096", contact_tg: "टेलीग्राम: @Ali110AmirkhAnI", contact_youtube: "YouTube: @aliamirkhani6262", donate_title: "क्रिप्टो दान", donate_desc: "आप TRON नेटवर्क पर USDT के माध्यम से अंतरराष्ट्रीय स्तर पर हमारा समर्थन कर सकते हैं।", donate_address_label: "वॉलेट पता (TRON):", donate_btn: "पता कॉपी करें", donate_note: "भेजने से पहले नेटवर्क (TRON/TRC20) सत्यापित करें।", footer_copy: "© 2025 अंतिम युद्ध समाचार — सर्वाधिकार सुरक्षित।", cal_jalali: "जलाली:", cal_gregorian: "ग्रेगोरियन:", cal_hijri: "हिजरी:" }
+      fa: { site_title: "خبرگزاری آخرین نبرد", nav_politics: "استراتژی و جنگ", nav_science: "آخرالزمان و دجال", nav_religion: "کتب آسمانی", nav_contact: "ارتباط با ما", nav_donate: "حمایت مالی", header_politics: "استراتژی و جنگ", header_science: "آخرالزمان و دجال", contact_title: "ارتباط با ما", contact_email: "ایمیل: aliamirkhani704@gmail.com", contact_phone: "تماس: ۰۹۱۵۷۶۲۲۰۹۶", contact_tg: "تلگرام: @Ali110AmirkhAnI", contact_youtube: "یوتیوب: @aliamirkhani6262", donate_title: "حمایت مالی با رمزارز", donate_desc: "شما می‌توانید از خارج از کشور با تتر (USDT) روی شبکه TRON از ما حمایت کنید.", donate_address_label: "آدرس کیف پول (شبکه TRON):", donate_btn: "کپی آدرس کیف پول", donate_note: "لطفاً قبل از واریز، حتماً شبکه (TRON/TRC20) را بررسی کنید.", footer_copy: "© ۱۴۰۴ خبرگزاری آخرین نبرد — تمامی حقوق محفوظ است.", cal_jalali: "شمسی:", cal_gregorian: "میلادی:", cal_hijri: "قمری:", cat_politics: "استراتژی", cat_science: "دجال" },
+      en: { site_title: "The Final Battle News Agency", nav_politics: "Strategy & War", nav_science: "End Times & Dajjal", nav_religion: "Holy Books", nav_contact: "Contact Us", nav_donate: "Donate", header_politics: "Strategy & War", header_science: "End Times & Dajjal", contact_title: "Contact Us", contact_email: "Email: aliamirkhani704@gmail.com", contact_phone: "Phone: +989157622096", contact_tg: "Telegram: @Ali110AmirkhAnI", contact_youtube: "YouTube: @aliamirkhani6262", donate_title: "Crypto Donation", donate_desc: "You can support us internationally via USDT on the TRON network.", donate_address_label: "Wallet Address (TRON):", donate_btn: "Copy Wallet Address", donate_note: "Please verify the network (TRON/TRC20) before sending.", footer_copy: "© 2025 The Final Battle News Agency — All rights reserved.", cal_jalali: "Jalali:", cal_gregorian: "Gregorian:", cal_hijri: "Hijri:", cat_politics: "Strategy", cat_science: "Dajjal" },
+      ar: { site_title: "وكالة أنباء المعركة الأخيرة", nav_politics: "الاستراتيجية والحرب", nav_science: "آخر الزمان والدجال", nav_religion: "الكتب المقدسة", nav_contact: "اتصل بنا", nav_donate: "تبرع", header_politics: "الاستراتيجية والحرب", header_science: "آخر الزمان والدجال", contact_title: "اتصل بنا", contact_email: "البريد: aliamirkhani704@gmail.com", contact_phone: "الهاتف: +989157622096", contact_tg: "تلغرام: @Ali110AmirkhAnI", contact_youtube: "يوتيوب: @aliamirkhani6262", donate_title: "التبرع بالعملات المشفرة", donate_desc: "يمكنك دعمنا دولياً عبر USDT على شبكة TRON.", donate_address_label: "عنوان المحفظة (TRON):", donate_btn: "نسخ عنوان المحفظة", donate_note: "يرجى التحقق من الشبكة (TRON/TRC20) قبل الإرسال.", footer_copy: "© 2025 وكالة أنباء المعركة الأخيرة — جميع الحقوق محفوظة.", cal_jalali: "شمسی:", cal_gregorian: "ميلادي:", cal_hijri: "هجري:", cat_politics: "استراتيجية", cat_science: "الدجال" },
+      zh: { site_title: "最终决战新闻社", nav_politics: "战略与战争", nav_science: "末世与达加尔", nav_religion: "圣书", nav_contact: "联系我们", nav_donate: "捐款", header_politics: "战略与战争", header_science: "末世与达加尔", contact_title: "联系我们", contact_email: "邮箱: aliamirkhani704@gmail.com", contact_phone: "电话: +989157622096", contact_tg: "Telegram: @Ali110AmirkhAnI", contact_youtube: "YouTube: @aliamirkhani6262", donate_title: "加密货币捐款", donate_desc: "您可以通过 TRON 网络上的 USDT 在国际上支持我们。", donate_address_label: "钱包地址 (TRON):", donate_btn: "复制钱包地址", donate_note: "发送前请核实网络 (TRON/TRC20)。", footer_copy: "© 2025 最终决战新闻社 — 版权所有.", cal_jalali: "波斯历:", cal_gregorian: "公历:", cal_hijri: "伊斯兰历:", cat_politics: "战略", cat_science: "达加尔" },
+      ru: { site_title: "Новости Последней Битвы", nav_politics: "Стратегия и война", nav_science: "Конец времен и Даджаль", nav_religion: "Священные книги", nav_contact: "Связаться с нами", nav_donate: "Пожертвовать", header_politics: "Стратегия и война", header_science: "Конец времен и Даджаль", contact_title: "Связаться с нами", contact_email: "Email: aliamirkhani704@gmail.com", contact_phone: "Телефон: +989157622096", contact_tg: "Telegram: @Ali110AmirkhAnI", contact_youtube: "YouTube: @aliamirkhani6262", donate_title: "Пожертвование в криптовалюте", donate_desc: "Вы можете поддержать нас на международном уровне через USDT в сети TRON.", donate_address_label: "Адрес кошелька (TRON):", donate_btn: "Копировать адрес", donate_note: "Пожалуйста, проверьте сеть (TRON/TRC20) перед отправкой.", footer_copy: "© 2025 Новости Последней Битвы — Все права защищены.", cal_jalali: "Персидский:", cal_gregorian: "Григорианский:", cal_hijri: "Хиджра:", cat_politics: "Стратегия", cat_science: "Даджаль" },
+      de: { site_title: "Nachrichten der Letzten Schlacht", nav_politics: "Strategie & Krieg", nav_science: "Endzeit & Dajjal", nav_religion: "Heilige Bücher", nav_contact: "Kontakt", nav_donate: "Spenden", header_politics: "Strategie & Krieg", header_science: "Endzeit & Dajjal", contact_title: "Kontakt", contact_email: "Email: aliamirkhani704@gmail.com", contact_phone: "Telefon: +989157622096", contact_tg: "Telegram: @Ali110AmirkhAnI", contact_youtube: "YouTube: @aliamirkhani6262", donate_title: "Krypto-Spende", donate_desc: "Sie können uns international über USDT im TRON-Netzwerk unterstützen.", donate_address_label: "Wallet-Adresse (TRON):", donate_btn: "Adresse kopieren", donate_note: "Bitte überprüfen Sie das Netzwerk (TRON/TRC20) vor dem Senden.", footer_copy: "© 2025 Nachrichten der Letzten Schlacht — Alle Rechte vorbehalten.", cal_jalali: "Jalali:", cal_gregorian: "Gregorianisch:", cal_hijri: "Hijri:", cat_politics: "Strategie", cat_science: "Dajjal" },
+      fr: { site_title: "Agence de presse de la Dernière Bataille", nav_politics: "Stratégie et Guerre", nav_science: "Fin des Temps et Dajjal", nav_religion: "Livres Saints", nav_contact: "Contactez-nous", nav_donate: "Faire un don", header_politics: "Stratégie et Guerre", header_science: "Fin des Temps et Dajjal", contact_title: "Contactez-nous", contact_email: "Email: aliamirkhani704@gmail.com", contact_phone: "Téléphone: +989157622096", contact_tg: "Telegram: @Ali110AmirkhAnI", contact_youtube: "YouTube: @aliamirkhani6262", donate_title: "Don de Crypto", donate_desc: "Vous pouvez nous soutenir à l'international via USDT sur le réseau TRON.", donate_address_label: "Adresse du portefeuille (TRON):", donate_btn: "Copier l'adresse", donate_note: "Veuillez vérifier le réseau (TRON/TRC20) avant l'envoi.", footer_copy: "© 2025 Agence de presse de la Dernière Bataille — Tous droits réservés.", cal_jalali: "Jalali:", cal_gregorian: "Grégorien:", cal_hijri: "Hégire:", cat_politics: "Stratégie", cat_science: "Dajjal" },
+      hi: { site_title: "अंतिम युद्ध समाचार", nav_politics: "रणनीति और युद्ध", nav_science: "कयामत और दज्जाल", nav_religion: "पवित्र पुस्तकें", nav_contact: "संपर्क करें", nav_donate: "दान करें", header_politics: "रणनीति और युद्ध", header_science: "कयामत और दज्जाल", contact_title: "संपर्क करें", contact_email: "ईमेल: aliamirkhani704@gmail.com", contact_phone: "फ़ोन: +989157622096", contact_tg: "टेलीग्राम: @Ali110AmirkhAnI", contact_youtube: "YouTube: @aliamirkhani6262", donate_title: "क्रिप्टो दान", donate_desc: "आप TRON नेटवर्क पर USDT के माध्यम से अंतरराष्ट्रीय स्तर पर हमारा समर्थन कर सकते हैं।", donate_address_label: "वॉलेट पता (TRON):", donate_btn: "पता कॉपी करें", donate_note: "भेजने से पहले नेटवर्क (TRON/TRC20) सत्यापित करें।", footer_copy: "© 2025 अंतिम युद्ध समाचार — सर्वाधिकार सुरक्षित।", cal_jalali: "जलाली:", cal_gregorian: "ग्रेगोरियन:", cal_hijri: "हिजरी:", cat_politics: "रणनीति", cat_science: "दज्जाल" }
     };
 
     const ARTICLES = [
@@ -382,17 +435,6 @@
         de: { title: "Zeichen der Wiederkunft: Analyse der Endzeit-Ereignisse und der Dajjal-Verwirrung", excerpt: "Religionswissenschaftler analysierten die Zeichen der Endzeit in der heutigen Welt anhand von Überlieferungen." },
         fr: { title: "Signes de la Réapparition : Analyse des événements de la fin des temps et de la sédition du Dajjal", excerpt: "Des érudits religieux ont analysé les signes de la fin des temps dans le monde contemporain en examinant les récits." },
         hi: { title: "पुनरागमन के संकेत: कयामत की घटनाओं और दज्जाल के उपद्रव का विश्लेषण", excerpt: "धार्मिक विद्वानों ने कथाओं की जांच करके समकालीन दुनिया में कयामत के संकेतों का विश्लेषण किया।" }
-      },
-      { 
-        id: 3, category: "religion", image: "https://picsum.photos/seed/savior1/800/500",
-        fa: { title: "نقش ایران در زمینه‌سازی ظهور منجی (عج)", excerpt: "تحلیل کارشناسان از نقش ژئوپلیتیک جمهوری اسلامی ایران در رویدادهای آخرالزمان." },
-        en: { title: "Iran's Role in Paving the Way for the Savior's Reappearance", excerpt: "Experts analyze the geopolitical role of the Islamic Republic of Iran in end-times events." },
-        ar: { title: "دور إيران في تمهيد الطريق لظهور المنقذ (عج)", excerpt: "يحلل الخبراء الدور الجيوسياسي لجمهورية إيران الإسلامية في أحداث آخر الزمان." },
-        zh: { title: "伊朗在为救世主降临铺平道路中的作用", excerpt: "专家分析了伊朗伊斯兰共和国在末世事件中的地缘政治作用。" },
-        ru: { title: "Роль Ирана в подготовке пришествия Спасителя", excerpt: "Эксперты анализируют геополитическую роль Исламской Республики Иран в событиях конца времен." },
-        de: { title: "Irans Rolle bei der Vorbereitung der Wiederkunft des Erlösers", excerpt: "Experten analysieren die geopolitische Rolle der Islamischen Republik Iran bei Endzeit-Ereignissen." },
-        fr: { title: "Le rôle de l'Iran dans la préparation de la réapparition du Sauveur", excerpt: "Les experts analysent le rôle géopolitique de la République islamique d'Iran dans les événements de la fin des temps." },
-        hi: { title: "उद्धारकर्ता के पुनरागमन का मार्ग प्रशस्त करने में ईरान की भूमिका", excerpt: "विशेषज्ञों ने कयामत की घटनाओं में इस्लामी गणराज्य ईरान की भू-राजनीतिक भूमिका का विश्लेषण किया।" }
       }
     ];
 
@@ -429,7 +471,6 @@
 
       document.getElementById('grid-politics').innerHTML = makeHTML(ARTICLES.filter(a => a.category === 'politics'));
       document.getElementById('grid-science').innerHTML = makeHTML(ARTICLES.filter(a => a.category === 'science'));
-      document.getElementById('grid-religion').innerHTML = makeHTML(ARTICLES.filter(a => a.category === 'religion'));
     }
 
     function copyCrypto() {
