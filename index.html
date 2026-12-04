@@ -1,4 +1,251 @@
-},
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>خبرگزاری آخرین نبرد | The Final Battle News Agency</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+  <style>
+    :root { --bg: #ffffff; --fg: #111827; --muted: #6b7280; --accent: #d97706; --card: #f9fafb; --border: #e5e7eb; }
+    [data-theme="dark"] { --bg: #0f172a; --fg: #e5e7eb; --muted: #94a3b8; --accent: #f59e0b; --card: #1e293b; --border: #334155; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Vazirmatn, Tahoma, system-ui, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.9; transition: background 0.3s; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 14px; }
+    
+    /* هدر و منو */
+    .site-header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--border); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; flex-wrap: wrap; }
+    .logo { font-size: 22px; font-weight: 800; color: var(--fg); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    
+    .controls { display: flex; gap: 8px; align-items: center; }
+    #lang-select { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; color: var(--fg); font-family: inherit; cursor: pointer; outline: none; }
+    #theme-toggle { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 16px; color: var(--fg); }
+
+    .main-nav { display: flex; gap: 16px; padding: 10px 14px; overflow-x: auto; white-space: nowrap; border-top: 1px solid var(--border); justify-content: center;}
+    .main-nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15px; }
+    .main-nav a:hover { color: var(--accent); }
+    
+    /* بخش خبرها */
+    .section { margin: 28px 0; }
+    html[dir="rtl"] .section h2 { border-right: 4px solid var(--accent); border-left: none; padding-right: 10px; padding-left: 0; }
+    html[dir="ltr"] .section h2 { border-left: 4px solid var(--accent); border-right: none; padding-left: 10px; padding-right: 0; }
+    .section h2 { margin-bottom: 18px; font-size: 20px; }
+
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; text-decoration: none; color: inherit; display: block; transition: transform .15s; }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .card img { width: 100%; height: 170px; object-fit: cover; display: block; }
+    .card-body { padding: 14px; }
+    .card .cat { display: inline-block; font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; line-height: 1.6; }
+    .card p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+
+    /* بخش ارتباط و حمایت */
+    .contact-section { margin: 40px 0; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    html[dir="rtl"] .contact-section h2 { border-right: 4px solid var(--accent); border-left: none; padding-right: 10px; padding-left: 0; }
+    html[dir="ltr"] .contact-section h2 { border-left: 4px solid var(--accent); border-right: none; padding-left: 10px; padding-right: 0; }
+    .contact-section h2 { margin-top: 0; font-size: 20px; }
+    .contact-grid { display: flex; flex-direction: column; gap: 12px; }
+    .contact-card { display: flex; align-items: center; gap: 12px; background: var(--bg); border: 1px solid var(--border); padding: 12px 16px; border-radius: 10px; text-decoration: none; color: var(--fg); font-weight: 500; font-size: 15px; transition: background 0.2s; }
+
+.contact-card:hover { background: var(--border); }
+    
+    /* فوتر */
+    .site-footer { border-top: 1px solid var(--border); margin-top: 30px; padding: 20px 0; text-align: center; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo"><span id="site-title-text">خبرگزاری آخرین نبرد</span></a>
+      <div class="controls">
+        <select id="lang-select">
+          <option value="fa">فارسی (Persian)</option>
+          <option value="en">English</option>
+          <option value="ar">العربية (Arabic)</option>
+          <option value="zh">中文 (Chinese)</option>
+          <option value="ru">Русский (Russian)</option>
+          <option value="de">Deutsch (German)</option>
+          <option value="fr">Français (French)</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+        </select>
+        <button id="theme-toggle" aria-label="تغییر تم">☀️</button>
+      </div>
+    </div>
+    <nav class="main-nav container">
+      <a href="#politics" data-i18n="nav_politics">استراتژی و جنگ</a>
+      <a href="#science" data-i18n="nav_science">آخرالزمان و دجال</a>
+      <a href="#religion" data-i18n="nav_religion">ظهور منجی</a>
+      <a href="#contact" data-i18n="nav_contact">ارتباط با ما</a>
+      <a href="#donate" data-i18n="nav_donate">حمایت مالی</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="section" id="politics">
+      <h2 data-i18n="header_politics">استراتژی و جنگ</h2>
+      <div class="grid" id="grid-politics"></div>
+    </section>
+
+    <section class="section" id="science">
+      <h2 data-i18n="header_science">آخرالزمان و دجال</h2>
+      <div class="grid" id="grid-science"></div>
+    </section>
+
+    <section class="section" id="religion">
+      <h2 data-i18n="header_religion">ظهور منجی</h2>
+      <div class="grid" id="grid-religion"></div>
+    </section>
+
+    <!-- بخش ارتباط با ما -->
+    <section class="contact-section" id="contact">
+      <h2 data-i18n="contact_title">ارتباط با ما</h2>
+      <div class="contact-grid">
+        <a href="mailto:aliamirkhani704@gmail.com" class="contact-card">
+          <span>📧</span> <span data-i18n="contact_email">ایمیل: aliamirkhani704@gmail.com</span>
+        </a>
+        <a href="tel:+989157622096" class="contact-card">
+          <span>📞</span> <span data-i18n="contact_phone">تماس: ۰۹۱۵۷۶۲۲۰۹۶</span>
+        </a>
+        <a href="https://t.me/Ali110AmirkhAnI" target="_blank" class="contact-card">
+          <span>✈️</span> <span data-i18n="contact_tg">تلگرام: @Ali110AmirkhAnI</span>
+        </a>
+        <!-- دکمه یوتیوب اضافه شد -->
+        <a href="https://www.youtube.com/@aliamirkhani6262" target="_blank" class="contact-card">
+          <span>▶️</span> <span data-i18n="contact_youtube">یوتیوب: @aliamirkhani6262</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- بخش حمایت مالی با رمزارز -->
+    <section class="contact-section" id="donate" style="border-color: #f59e0b; background: rgba(245, 158, 11, 0.05);">
+      <h2 data-i18n="donate_title">حمایت مالی با رمزارز</h2>
+      <p data-i18n="donate_desc" style="color: var(--muted); font-size: 14px;">شما می‌توانید از خارج از کشور با تتر (USDT) روی شبکه TRON از ما حمایت کنید.</p>
+      
+      <div style="background: var(--bg); border: 1px dashed #f59e0b; padding: 15px; border-radius: 10px; text-align: center; margin-top: 15px;">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=TTENQJBPnJiBxZ3rawppg83HUduBQKKHhe" alt="QR Code" style="border-radius: 10px; margin-bottom: 12px; background: white; padding: 5px; display: inline-block;" />
+        <span data-i18n="donate_address_label" style="font-size: 13px; color: var(--muted); display: block; margin-bottom: 5px;">آدرس کیف پول (شبکه TRON):</span>
+
+<strong id="crypto-address" style="font-size: 12px; letter-spacing: 1px; color: var(--fg); word-break: break-all;" dir="ltr">TTENQJBPnJiBxZ3rawppg83HUduBQKKHhe</strong>
+        <button onclick="copyCrypto()" data-i18n="donate_btn" style="display: block; width: 100%; margin-top: 12px; background: #f59e0b; color: #fff; border: none; padding: 10px; border-radius: 8px; font-family: inherit; font-weight: bold; cursor: pointer;">کپی آدرس کیف پول</button>
+        <small data-i18n="donate_note" style="display: block; margin-top: 10px; color: var(--muted); font-size: 11px;">لطفاً قبل از واریز، حتماً شبکه (TRON/TRC20) را بررسی کنید.</small>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer_copy">© ۱۴۰۴ خبرگزاری آخرین نبرد — تمامی حقوق محفوظ است.</p>
+    </div>
+  </footer>
+
+  <script>
+    // --- دیکشنری ترجمه‌ها ---
+    const translations = {
+      fa: {
+        site_title: "خبرگزاری آخرین نبرد", nav_politics: "استراتژی و جنگ", nav_science: "آخرالزمان و دجال", nav_religion: "ظهور منجی", nav_contact: "ارتباط با ما", nav_donate: "حمایت مالی",
+        header_politics: "استراتژی و جنگ", header_science: "آخرالزمان و دجال", header_religion: "ظهور منجی",
+        cat_politics: "استراتژی", cat_science: "دجال", cat_religion: "ظهور",
+        contact_title: "ارتباط با ما", contact_email: "ایمیل: aliamirkhani704@gmail.com", contact_phone: "تماس: ۰۹۱۵۷۶۲۲۰۹۶", contact_tg: "تلگرام: @Ali110AmirkhAnI", contact_youtube: "یوتیوب: @aliamirkhani6262",
+        donate_title: "حمایت مالی با رمزارز", donate_desc: "شما می‌توانید از خارج از کشور با تتر (USDT) روی شبکه TRON از ما حمایت کنید.",
+        donate_address_label: "آدرس کیف پول (شبکه TRON):", donate_btn: "کپی آدرس کیف پول", donate_note: "لطفاً قبل از واریز، حتماً شبکه (TRON/TRC20) را بررسی کنید.",
+        footer_copy: "© ۱۴۰۴ خبرگزاری آخرین نبرد — تمامی حقوق محفوظ است."
+      },
+      en: {
+        site_title: "The Final Battle News Agency", nav_politics: "Strategy & War", nav_science: "End Times & Dajjal", nav_religion: "The Savior", nav_contact: "Contact Us", nav_donate: "Donate",
+        header_politics: "Strategy & War", header_science: "End Times & Dajjal", header_religion: "The Savior's Reappearance",
+        cat_politics: "Strategy", cat_science: "Dajjal", cat_religion: "Savior",
+        contact_title: "Contact Us", contact_email: "Email: aliamirkhani704@gmail.com", contact_phone: "Phone: +989157622096", contact_tg: "Telegram: @Ali110AmirkhAnI", contact_youtube: "YouTube: @aliamirkhani6262",
+        donate_title: "Crypto Donation", donate_desc: "You can support us internationally via USDT on the TRON network.",
+        donate_address_label: "Wallet Address (TRON):", donate_btn: "Copy Wallet Address", donate_note: "Please verify the network (TRON/TRC20) before sending.",
+        footer_copy: "© 2025 The Final Battle News Agency — All rights reserved."
+      },
+      ar: {
+        site_title: "وكالة أنباء المعركة الأخيرة", nav_politics: "الاستراتيجية والحرب", nav_science: "آخر الزمان والدجال", nav_religion: "ظهور المنقذ", nav_contact: "اتصل بنا", nav_donate: "تبرع",
+        header_politics: "الاستراتيجية والحرب", header_science: "آخر الزمان والدجال", header_religion: "ظهور المنقذ",
+        cat_politics: "استراتيجية", cat_science: "الدجال", cat_religion: "الظهور",
+        contact_title: "اتصل بنا", contact_email: "البريد: aliamirkhani704@gmail.com", contact_phone: "الهاتف: +989157622096", contact_tg: "تلغرام: @Ali110AmirkhAnI", contact_youtube: "يوتيوب: @aliamirkhani6262",
+        donate_title: "التبرع بالعملات المشفرة", donate_desc: "يمكنك دعمنا دولياً عبر USDT على شبكة TRON.",
+        donate_address_label: "عنوان المحفظة (TRON):", donate_btn: "نسخ عنوان المحفظة", donate_note: "يرجى التحقق من الشبكة (TRON/TRC20) قبل الإرسال.",
+
+footer_copy: "© 2025 وكالة أنباء المعركة الأخيرة — جميع الحقوق محفوظة."
+      },
+      zh: {
+        site_title: "最终决战新闻社", nav_politics: "战略与战争", nav_science: "末世与达加尔", nav_religion: "救世主降临", nav_contact: "联系我们", nav_donate: "捐款",
+        header_politics: "战略与战争", header_science: "末世与达加尔", header_religion: "救世主降临",
+        cat_politics: "战略", cat_science: "达加尔", cat_religion: "救世主",
+        contact_title: "联系我们", contact_email: "邮箱: aliamirkhani704@gmail.com", contact_phone: "电话: +989157622096", contact_tg: "Telegram: @Ali110AmirkhAnI", contact_youtube: "YouTube: @aliamirkhani6262",
+        donate_title: "加密货币捐款", donate_desc: "您可以通过 TRON 网络上的 USDT 在国际上支持我们。",
+        donate_address_label: "钱包地址 (TRON):", donate_btn: "复制钱包地址", donate_note: "发送前请核实网络 (TRON/TRC20)。",
+        footer_copy: "© 2025 最终决战新闻社 — 版权所有."
+      },
+      ru: {
+        site_title: "Новости Последней Битвы", nav_politics: "Стратегия и война", nav_science: "Конец времен и Даджаль", nav_religion: "Пришествие Спасителя", nav_contact: "Связаться с нами", nav_donate: "Пожертвовать",
+        header_politics: "Стратегия и война", header_science: "Конец времен и Даджаль", header_religion: "Пришествие Спасителя",
+        cat_politics: "Стратегия", cat_science: "Даджаль", cat_religion: "Спаситель",
+        contact_title: "Связаться с нами", contact_email: "Email: aliamirkhani704@gmail.com", contact_phone: "Телефон: +989157622096", contact_tg: "Telegram: @Ali110AmirkhAnI", contact_youtube: "YouTube: @aliamirkhani6262",
+        donate_title: "Пожертвование в криптовалюте", donate_desc: "Вы можете поддержать нас на международном уровне через USDT в сети TRON.",
+        donate_address_label: "Адрес кошелька (TRON):", donate_btn: "Копировать адрес", donate_note: "Пожалуйста, проверьте сеть (TRON/TRC20) перед отправкой.",
+        footer_copy: "© 2025 Новости Последней Битвы — Все права защищены."
+      },
+      de: {
+        site_title: "Nachrichten der Letzten Schlacht", nav_politics: "Strategie & Krieg", nav_science: "Endzeit & Dajjal", nav_religion: "Der Erlöser", nav_contact: "Kontakt", nav_donate: "Spenden",
+        header_politics: "Strategie & Krieg", header_science: "Endzeit & Dajjal", header_religion: "Die Wiederkunft des Erlösers",
+        cat_politics: "Strategie", cat_science: "Dajjal", cat_religion: "Erlöser",
+        contact_title: "Kontakt", contact_email: "Email: aliamirkhani704@gmail.com", contact_phone: "Telefon: +989157622096", contact_tg: "Telegram: @Ali110AmirkhAnI", contact_youtube: "YouTube: @aliamirkhani6262",
+        donate_title: "Krypto-Spende", donate_desc: "Sie können uns international über USDT im TRON-Netzwerk unterstützen.",
+        donate_address_label: "Wallet-Adresse (TRON):", donate_btn: "Adresse kopieren", donate_note: "Bitte überprüfen Sie das Netzwerk (TRON/TRC20) vor dem Senden.",
+        footer_copy: "© 2025 Nachrichten der Letzten Schlacht — Alle Rechte vorbehalten."
+      },
+      fr: {
+        site_title: "Agence de presse de la Dernière Bataille", nav_politics: "Stratégie et Guerre", nav_science: "Fin des Temps et Dajjal", nav_religion: "Le Sauveur", nav_contact: "Contactez-nous", nav_donate: "Faire un don",
+        header_politics: "Stratégie et Guerre", header_science: "Fin des Temps et Dajjal", header_religion: "La Réapparition du Sauveur",
+        cat_politics: "Stratégie", cat_science: "Dajjal", cat_religion: "Sauveur",
+        contact_title: "Contactez-nous", contact_email: "Email: aliamirkhani704@gmail.com", contact_phone: "Téléphone: +989157622096", contact_tg: "Telegram: @Ali110AmirkhAnI", contact_youtube: "YouTube: @aliamirkhani6262",
+        donate_title: "Don de Crypto", donate_desc: "Vous pouvez nous soutenir à l'international via USDT sur le réseau TRON.",
+        donate_address_label: "Adresse du portefeuille (TRON):", donate_btn: "Copier l'adresse", donate_note: "Veuillez vérifier le réseau (TRON/TRC20) avant l'envoi.",
+
+footer_copy: "© 2025 Agence de presse de la Dernière Bataille — Tous droits réservés."
+      },
+      hi: {
+        site_title: "अंतिम युद्ध समाचार", nav_politics: "रणनीति और युद्ध", nav_science: "कयामत और दज्जाल", nav_religion: "उद्धारकर्ता", nav_contact: "संपर्क करें", nav_donate: "दान करें",
+        header_politics: "रणनीति और युद्ध", header_science: "कयामत और दज्जाल", header_religion: "उद्धारकर्ता का आगमन",
+        cat_politics: "रणनीति", cat_science: "दज्जाल", cat_religion: "उद्धारकर्ता",
+        contact_title: "संपर्क करें", contact_email: "ईमेल: aliamirkhani704@gmail.com", contact_phone: "फ़ोन: +989157622096", contact_tg: "टेलीग्राम: @Ali110AmirkhAnI", contact_youtube: "YouTube: @aliamirkhani6262",
+        donate_title: "क्रिप्टो दान", donate_desc: "आप TRON नेटवर्क पर USDT के माध्यम से अंतरराष्ट्रीय स्तर पर हमारा समर्थन कर सकते हैं।",
+        donate_address_label: "वॉलेट पता (TRON):", donate_btn: "पता कॉपी करें", donate_note: "भेजने से पहले नेटवर्क (TRON/TRC20) सत्यापित करें।",
+        footer_copy: "© 2025 अंतिम युद्ध समाचार — सर्वाधिकार सुरक्षित।"
+      }
+    };
+
+    // --- اخبار به ۸ زبان ---
+    const ARTICLES = [
+      { 
+        id: 1, category: "politics", image: "https://picsum.photos/seed/war1/800/500",
+        fa: { title: "تحلیل استراتژیک: تغییر معادلات جنگ در خاورمیانه", excerpt: "با ورود بازیگران جدید، توازن قدرت در منطقه دستخوش تغییرات اساسی شده است." },
+        en: { title: "Strategic Analysis: Shifting War Equations in the Middle East", excerpt: "With the emergence of new actors, the balance of power in the region is undergoing fundamental changes." },
+        ar: { title: "تحليل استراتيجي: تغير معادلات الحرب في الشرق الأوسط", excerpt: "مع ظهور فاعلين جدد، ميزان القوى في المنطقة يشهد تغيرات جذرية." },
+        zh: { title: "战略分析：中东战争格局的变化", excerpt: "随着新参与者的出现，该地区的力量平衡正在发生根本性变化。" },
+        ru: { title: "Стратегический анализ: изменение уравнений войны на Ближнем Востоке", excerpt: "С появлением новых игроков баланс сил в регионе претерпевает фундаментальные изменения." },
+        de: { title: "Strategische Analyse: Veränderte Kriegsgleichungen im Nahen Osten", excerpt: "Mit dem Aufkommen neuer Akteure erfährt das Kräfteverhältnis in der Region grundlegende Veränderungen." },
+        fr: { title: "Analyse stratégique : l'évolution des équations de guerre au Moyen-Orient", excerpt: "Avec l'émergence de nouveaux acteurs, l'équilibre des pouvoirs dans la région subit des changements fondamentaux." },
+        hi: { title: "रणनीतिक विश्लेषण: मध्य पूर्व में युद्ध के समीकरणों में बदलाव", excerpt: "नए खिलाड़ियों के उद्भव के साथ, क्षेत्र में शक्ति संतुलन मौलिक परिवर्तनों से गुजर रहा है।" }
+      },
+      { 
+        id: 2, category: "science", image: "https://picsum.photos/seed/dajjal1/800/500",
+        fa: { title: "نشانه‌های ظهور: بررسی تحولات آخرالزمانی و فتنه دجال", excerpt: "پژوهشگران مسائل دینی با بررسی روایات، به تحلیل نشانه‌های ظهور در جهان معاصر پرداختند." },
+        en: { title: "Signs of Reappearance: Analyzing End Times Events and the Dajjal's Sedition", excerpt: "Religious scholars analyzed the signs of the end times in the contemporary world by examining narrations." },
+        ar: { title: "علامات الظهور: تحليل أحداث آخر الزمان وفتنة الدجال", excerpt: "قام باحثون دينيون بتحليل علامات الظهور في العالم المعاصر من خلال فحص الروايات." },
+        zh: { title: "降临的迹象：分析末世事件与达加尔的叛乱", excerpt: "宗教学者通过研究圣训分析了当代世界末日的迹象。" },
+        ru: { title: "Признаки Пришествия: анализ событий конца времен и смуты Даджаля", excerpt: "Религиоведы проанализировали признаки конца времен в современном мире, изучив предания." },
+        de: { title: "Zeichen der Wiederkunft: Analyse der Endzeit-Ereignisse und der Dajjal-Verwirrung", excerpt: "Religionswissenschaftler analysierten die Zeichen der Endzeit in der heutigen Welt anhand von Überlieferungen." },
+
+fr: { title: "Signes de la Réapparition : Analyse des événements de la fin des temps et de la sédition du Dajjal", excerpt: "Des érudits religieux ont analysé les signes de la fin des temps dans le monde contemporain en examinant les récits." },
+        hi: { title: "पुनरागमन के संकेत: कयामत की घटनाओं और दज्जाल के उपद्रव का विश्लेषण", excerpt: "धार्मिक विद्वानों ने कथाओं की जांच करके समकालीन दुनिया में कयामत के संकेतों का विश्लेषण किया।" }
+      },
       { 
         id: 3, category: "religion", image: "https://picsum.photos/seed/savior1/800/500",
         fa: { title: "نقش ایران در زمینه‌سازی ظهور منجی (عج)", excerpt: "تحلیل کارشناسان از نقش ژئوپلیتیک جمهوری اسلامی ایران در رویدادهای آخرالزمان." },
@@ -58,7 +305,8 @@
     }
 
     function bindTheme() {
-      const btn = document.getElementById('theme-toggle');
+
+const btn = document.getElementById('theme-toggle');
       btn.addEventListener('click', () => {
         const current = document.documentElement.getAttribute('data-theme');
         const next = current === 'dark' ? 'light' : 'dark';
